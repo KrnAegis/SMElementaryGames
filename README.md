@@ -4,11 +4,11 @@ A cheerful classroom game hub for mixed ages K–6. Choose **Bible Emoji Challen
 
 ## Bible Trivia
 
-- **1–4 teams**, editable names, and 10, 15, 20, 30, or all 60 questions.
-- **60 questions:** 20 Easy (K–2), 20 Medium (grades 3–4), 20 Hard (grades 5–6), from both Testaments. Each includes an answer, acceptable alternatives where useful, a Bible reference, and a short explanation.
+- **1–4 teams**, editable names, and 10, 15, 20, 30, 60, or all 120 questions.
+- **120 questions:** 40 Easy (K–2), 40 Medium (grades 3–4), 40 Hard (grades 5–6), from both Testaments. Each includes an answer, acceptable alternatives where useful, a Bible reference, and a short explanation.
 - Choose the **first question’s difficulty**, then choose **Easy, Medium, or Hard after every question**. Difficulties are never chosen automatically.
 - Scores: **Easy 100**, **Medium 200**, **Hard 300**. Incorrect or Skip earns 0. Teams take turns; the teacher may award the question to any team.
-- Answers stay hidden until **Reveal Answer**. Select the winning team, then **Correct · Award Points**. A question can be scored once. The next difficulty buttons appear after judging or skipping.
+- Answers stay hidden until **Reveal Answer**. Select the winning team, then **Correct · Award Points**. A question can be scored once. After judging or skipping, the question and answer disappear and the three difficulty buttons take their place. Scores remain visible. Undo restores an unanswered question; Review Last Question lets you deliberately view a finished one.
 - **Undo Score** reverses the latest award, incorrect result, skip, or manual adjustment. If an earlier question becomes unjudged, review it before adding another question. It does not delete newer questions.
 - **± Score** adds or subtracts whole points. Previous / Return to Latest lets the teacher review played questions.
 - No question repeats. When a difficulty is exhausted, its button is disabled; choose another difficulty. End Game can finish early after confirmation. The results screen celebrates all tied winners.
@@ -93,7 +93,7 @@ Settings, library edits, game questions, team scores, countdown, and undo histor
 - `src/questions.js`: the organized default question library.
 - `src/engine.js`: pure question selection, scoring, undo, ranking, and JSON validation rules.
 - `src/app.js`: game-selection hub plus Emoji teacher interface, editor, storage, keyboard, timer, and local sound.
-- `src/trivia-questions.js`: 60 editable trivia questions.
+- `src/trivia-questions.js`: 120 editable trivia questions.
 - `src/trivia-engine.js`: trivia selection, scoring, undo, rankings, and save validation.
 - `src/trivia.js`: trivia setup, teacher controls, difficulty choices, and independent saved progress.
 - `tests/trivia.test.cjs`: trivia rules checks.

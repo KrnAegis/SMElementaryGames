@@ -56,3 +56,8 @@ No deployment was performed: the requested deliverable is a manually uploadable 
 `node tests/trivia.browser.test.cjs`: actual teacher workflow covers both game cards, saved Emoji compatibility, 1–4 team setup, name preservation when changing team count, Easy → Hard → Medium selection, awards to different teams, locked scoring, undo, incorrect, skip, manual correction, refresh recovery, Previous / Latest navigation, canceled new/end game, game length, rankings, tied winners, replay, help dialog, offline interaction, and layout at projector, laptop, tablet, and phone widths. JavaScript page errors are collected and must be absent. The original Emoji browser suite is also rerun with the new hub.
 
 The source build embeds all six JavaScript modules and the stylesheet into the same portable `index.html`; no external runtime dependencies were added.
+
+
+## Trivia transition and expansion (November 2026)
+
+The library now contains 120 unique questions: 40 per difficulty. Rules checks exercise all 120 without repeats, expanded game-length support, and compatibility with saved 60-question games. The browser workflow asserts that question and answer content is removed after Correct, Incorrect, and Skip; the three difficulty choices remain; a refresh restores that choice screen; and Undo reopens the revealed question for correction. Deliberate review remains available through Review Last Question / Previous.

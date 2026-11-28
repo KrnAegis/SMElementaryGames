@@ -1,4 +1,4 @@
-/* Verbal-answer Bible trivia: 20 questions per age band, across both Testaments. */
+/* Verbal-answer Bible trivia: 40 questions per age band, across both Testaments. */
 (function(root){
 const rows={
 easy:[
@@ -67,6 +67,75 @@ hard:[
 ['What happened to the people’s languages at the Tower of Babel?','God confused their language so they could not understand each other',['Their languages became different','They could not understand one another'],'Genesis 11:1–9','The people stopped building the city and were scattered across the earth.'],
 ['Which prophet challenged King David with a story about a rich man taking a poor man’s lamb?','Nathan',[],'2 Samuel 12:1–13','Nathan used the story to help David recognize the wrong he had done.']
 ]};
+const additions={
+easy:[
+['What baby did his mother place in a basket among the reeds of the Nile?','Moses',['Baby Moses'],'Exodus 2:1–10','Moses’ mother placed him in a basket, and Pharaoh’s daughter found him.'],
+['What did the wise men follow to find Jesus?','A star',['The star'],'Matthew 2:1–11','The wise men followed the star and worshiped Jesus.'],
+['Who told the shepherds the good news that Jesus had been born?','An angel',['Angels','An angel of the Lord'],'Luke 2:8–14','An angel announced the good news, and a great heavenly company praised God.'],
+['What did Jesus teach his followers to do for their enemies?','Love them',['Love your enemies'],'Matthew 5:44','Jesus taught his followers to love their enemies and pray for those who mistreat them.'],
+['In Jesus’ parable, did the wise builder build his house on rock or sand?','Rock',['On the rock'],'Matthew 7:24–27','Jesus compared obeying his teaching to building a house on a strong rock foundation.'],
+['What kind of bird brought an olive leaf back to Noah?','A dove',['Dove'],'Genesis 8:10–12','The dove returned with a fresh olive leaf, showing Noah that the floodwater was going down.'],
+['What did Jesus say people should do when they pray: talk to God or shout at a mountain?','Talk to God',['Speak to God'],'Matthew 6:6–9','Jesus taught his followers to pray to their Father in heaven.'],
+['Who made the heavens and the earth?','God',[],'Genesis 1:1','The Bible begins by telling us that God created the heavens and the earth.'],
+['In Jesus’ parable, what did a woman search for with a lamp after losing one?','A coin',['A silver coin'],'Luke 15:8–10','The woman searched carefully and celebrated when she found her lost coin.'],
+['Which disciple is known for doubting Jesus’ resurrection until he saw Jesus?','Thomas',[],'John 20:24–29','Jesus invited Thomas to believe when he appeared to the disciples again.'],
+['What animals did Jesus say are cared for by the heavenly Father even though they do not sow or reap?','Birds',['The birds'],'Matthew 6:26','Jesus used birds as an example of the Father’s care and taught his listeners to trust him.'],
+['What did Jesus wash for his disciples at their meal together?','Their feet',['Feet'],'John 13:3–15','Jesus washed his disciples’ feet and gave them an example of serving others.'],
+['Which man was very strong and was later captured after his hair was cut?','Samson',[],'Judges 16:17–21','Samson’s uncut hair was a sign of his dedication. His strength came from God.'],
+['What did God tell Moses to take off near the burning bush?','His sandals',['His shoes'],'Exodus 3:5','God told Moses to remove his sandals because he was standing on holy ground.'],
+['When Jesus healed ten men with leprosy, how many came back to thank him?','One',['1'],'Luke 17:11–19','One man returned to praise God and thank Jesus for healing him.'],
+['What did Jesus say his followers should let shine like a lamp?','Their light',['Their good deeds'],'Matthew 5:14–16','Jesus taught his followers to let their light shine so others would see their good works and praise God.'],
+['Who was the husband of Mary and cared for Jesus as he grew up?','Joseph',[],'Matthew 1:18–25; Luke 2:4–7','Joseph obeyed God and cared for Mary and Jesus.'],
+['What happened to the stone at Jesus’ tomb before the women looked inside?','It had been rolled away',['It was moved away'],'Luke 24:1–3','The women found the stone rolled away and the tomb empty.'],
+['What did Jesus tell a man who could not see to wash in the pool of Siloam?','His eyes',['The mud from his eyes','His face'],'John 9:6–7','Jesus put mud on the man’s eyes and told him to wash. The man came back able to see.'],
+['In the story of creation, what did God do on the seventh day?','He rested',['Rested from his work'],'Genesis 2:2–3','God finished his work of creation and rested on the seventh day.']
+],
+medium:[
+['What were the names of the two brothers Jesus called while they were casting a net into the sea?','Simon Peter and Andrew',['Peter and Andrew','Andrew and Peter'],'Matthew 4:18–20','Jesus called the fishing brothers to follow him and become fishers of people.'],
+['What did Jesus say was the greatest commandment?','Love the Lord your God with all your heart, soul, and mind',['Love God'],'Matthew 22:36–38','Jesus taught that loving God with all we are is the greatest commandment.'],
+['What did Jesus say was the second commandment, like the greatest one?','Love your neighbor as yourself',['Love your neighbor'],'Matthew 22:39','Jesus taught his followers to love their neighbors as themselves.'],
+['What tree did Zacchaeus climb to see Jesus?','A sycamore tree',['Sycamore','Sycamore-fig tree'],'Luke 19:4','Zacchaeus climbed a sycamore tree because he could not see Jesus over the crowd.'],
+['How many baskets of leftovers were gathered after Jesus fed the five thousand?','Twelve',['12'],'John 6:12–13','The disciples gathered twelve baskets of pieces left from the meal.'],
+['What gifts did the wise men bring Jesus?','Gold, frankincense, and myrrh',['Gold, myrrh, and frankincense'],'Matthew 2:11','The wise men worshiped Jesus and offered these valuable gifts.'],
+['What did God tell Abraham to count as a picture of how many descendants he would have?','The stars',['Stars in the sky'],'Genesis 15:5','God told Abraham to look at the stars and promised him many descendants.'],
+['What was the name of Abraham and Sarah’s son?','Isaac',[],'Genesis 21:1–3','God kept his promise, and Sarah gave birth to Isaac.'],
+['Who sold his birthright to his brother for bread and lentil stew?','Esau',[],'Genesis 25:29–34','Esau gave up his birthright to Jacob in exchange for a meal.'],
+['What did Joseph’s brothers come to Egypt to buy during a famine?','Grain',['Food'],'Genesis 42:1–6','A famine brought Joseph’s brothers to Egypt, where Joseph was in charge of selling grain.'],
+['Who was David’s close friend and the son of King Saul?','Jonathan',[],'1 Samuel 18:1–4','Jonathan loved David as a close friend and made a covenant with him.'],
+['What was the name of the giant David faced?','Goliath',[],'1 Samuel 17:4','Goliath was a Philistine warrior who challenged Israel’s army.'],
+['Which prophet was taken up to heaven in a whirlwind?','Elijah',[],'2 Kings 2:11','Elijah was taken up in a whirlwind while Elisha watched.'],
+['What did Naaman wash in seven times after hearing Elisha’s instructions?','The Jordan River',['Jordan'],'2 Kings 5:10–14','Naaman followed the instructions to wash in the Jordan, and his skin was healed.'],
+['Which prophet was told to go to Nineveh but first boarded a ship going the other way?','Jonah',[],'Jonah 1:1–3','Jonah tried to flee, but God gave him another opportunity to go to Nineveh.'],
+['Who said she would go wherever Naomi went and that Naomi’s God would be her God?','Ruth',[],'Ruth 1:16','Ruth showed loyalty to Naomi and chose to stay with her.'],
+['What happened to the younger son’s money in the parable of the lost son?','He wasted it',['He spent it all'],'Luke 15:11–14','The younger son wasted his share of the property and later returned to his father.'],
+['What work did Matthew do before Jesus called him to follow?','He was a tax collector',['Collecting taxes'],'Matthew 9:9','Jesus called Matthew from his tax booth, and Matthew followed him.'],
+['What did the Holy Spirit appear like when descending on Jesus at his baptism?','A dove',['Like a dove'],'Luke 3:21–22','The Holy Spirit descended in bodily form like a dove, and a voice spoke from heaven.'],
+['Who went to Jesus at night to talk with him about being born again?','Nicodemus',[],'John 3:1–3','Nicodemus came to speak with Jesus, who taught him about being born anew.']
+],
+hard:[
+['Who was Moses’ father-in-law, whose flock Moses was tending near Horeb?','Jethro',['Reuel'],'Exodus 2:18–21; 3:1','Moses tended the flock of his father-in-law Jethro, also called Reuel in Exodus.'],
+['Which two spies encouraged Israel to trust God and enter the promised land?','Joshua and Caleb',['Caleb and Joshua'],'Numbers 14:6–9','Joshua and Caleb urged the people not to be afraid because the Lord was with them.'],
+['Who led the rebuilding of Jerusalem’s wall after hearing that it was broken down?','Nehemiah',[],'Nehemiah 1:1–4; 2:17–18','Nehemiah prayed and led the people in rebuilding Jerusalem’s wall.'],
+['Which priest and teacher read the Book of the Law to the gathered people in Jerusalem?','Ezra',[],'Nehemiah 8:1–8','Ezra read God’s law while the people listened and were helped to understand it.'],
+['Which judge of Israel was a prophet who worked with Barak?','Deborah',[],'Judges 4:4–9','Deborah served as a judge and prophet and encouraged Barak to follow God’s command.'],
+['Who was the mother of Samuel and prayed for a son at the Lord’s house?','Hannah',[],'1 Samuel 1:9–20','Hannah prayed earnestly, and later she named her son Samuel.'],
+['Which priest blessed Abram after bringing out bread and wine?','Melchizedek',[],'Genesis 14:18–20','Melchizedek was king of Salem and priest of God Most High. He blessed Abram.'],
+['Who was chosen to lead Israel after Moses?','Joshua',[],'Numbers 27:18–23; Deuteronomy 34:9','God instructed Moses to commission Joshua as the people’s next leader.'],
+['What did the priests carry when they stepped into the Jordan and its waters stopped?','The ark of the covenant',['The ark'],'Joshua 3:14–17','The priests stood in the river with the ark while Israel crossed on dry ground.'],
+['What did Solomon ask to be brought into the temple’s inner sanctuary when the temple was dedicated?','The ark of the covenant',['The ark'],'1 Kings 8:1–6','The priests brought the ark into the Most Holy Place in the temple.'],
+['Which prophet described a valley of dry bones coming to life in a vision?','Ezekiel',[],'Ezekiel 37:1–14','God showed Ezekiel a vision that pictured hope and restoration for Israel.'],
+['Who was the Roman centurion whose household heard Peter’s message in Caesarea?','Cornelius',[],'Acts 10:1–2, 24–48','Peter visited Cornelius and told his household about Jesus.'],
+['Which woman in Joppa, also called Dorcas, was known for good works and helping the poor?','Tabitha',['Dorcas'],'Acts 9:36–41','Tabitha cared for others. After she died, Peter prayed, and she was brought back to life.'],
+['Who was the tentmaker married to Priscilla who worked with Paul in Corinth?','Aquila',[],'Acts 18:1–3','Paul stayed and worked with Aquila and Priscilla because they shared the same trade.'],
+['Which eloquent teacher did Priscilla and Aquila help understand the way of God more accurately?','Apollos',[],'Acts 18:24–26','Priscilla and Aquila welcomed Apollos and explained God’s way to him more fully.'],
+['Who was the young church leader whose mother was Eunice and grandmother was Lois?','Timothy',[],'2 Timothy 1:2–5','Paul remembered the sincere faith of Timothy and the faith of his mother and grandmother.'],
+['Which island did Paul reach after the shipwreck described near the end of Acts?','Malta',[],'Acts 28:1–2','The people of Malta welcomed the shipwrecked travelers and showed them kindness.'],
+['What did Paul tell the believers to put on so they could stand firm, using armor as a picture?','The full armor of God',['The armor of God'],'Ephesians 6:10–18','Paul used armor to picture truth, righteousness, faith, salvation, and God’s word.'],
+['Which disciple said to Jesus, “You are the Messiah, the Son of the living God”?','Simon Peter',['Peter'],'Matthew 16:15–16','Peter answered Jesus’ question about who the disciples believed he was.'],
+['In Jesus’ parable, what did a merchant sell everything to buy after finding one of great value?','A pearl',['A valuable pearl','A pearl of great price'],'Matthew 13:45–46','Jesus compared the kingdom of heaven to a merchant who valued one pearl above everything else.']
+]};
+for(const difficulty of Object.keys(additions))rows[difficulty].push(...additions[difficulty]);
+
 const questions=Object.entries(rows).flatMap(([difficulty,list])=>list.map(([question,answer,alternatives,reference,explanation],i)=>({id:`trivia-${difficulty}-${i+1}`,difficulty,question,answer,alternatives,reference,explanation})));
 if(typeof module!=='undefined')module.exports=questions;else root.TRIVIA_QUESTIONS=questions;
 })(typeof window!=='undefined'?window:globalThis);
