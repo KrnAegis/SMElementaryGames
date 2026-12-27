@@ -1,6 +1,17 @@
 # 📖 Sunday School Games 🎉
 
-A cheerful classroom game hub for mixed ages K–6. Choose **Bible Emoji Challenge** or **Bible Trivia** on the front page. No accounts, API keys, build tools, internet connection, or backend are needed to play.
+A cheerful classroom game hub for mixed ages K–6. Choose **Birth of Jesus Trivia**, **Bible Emoji Challenge**, or **Bible Trivia** on the festive Christmas front page. No accounts, API keys, build tools, internet connection, or backend are needed to play.
+
+## 🌟 Birth of Jesus Trivia — Christmas special
+
+A separate 40-question game about the birth and early infancy of Jesus, including the angel’s message, Bethlehem, shepherds, wise men, and the temple visit. Questions reference Luke 1–2, Matthew 1–2, and Micah 5:2, with short explanations and acceptable alternatives. The library distinguishes biblical details from traditions: Matthew does not give the number of wise men and describes their visit to a house.
+
+- **15 Easy (K–2), 15 Medium (grades 3–4), 10 Hard (grades 5–6).**
+- Same teacher controls as regular Trivia: 1–4 teams, editable names, and 100 / 200 / 300 point awards. Choose 10, 15, 20, 30, or all 40 questions.
+- After judging or skipping, the question clears and the three difficulty options appear. Scores stay visible. Undo restores a question for correction; deliberate review remains available.
+- No repeats within a game. An exhausted difficulty is disabled, so the teacher can choose another level.
+- Christmas progress uses **`bibleNativity.game.v1`**. Regular Trivia still uses `bibleTrivia.game.v1`, and Emoji Challenge keeps `bibleEmoji.*`. Continue each game from its own card. Starting a new Christmas game replaces only the Christmas save.
+- The Christmas theme applies across the site: evergreen and cranberry panels, gold accents, decorative string lights, and seasonal details. Existing reduced-motion settings suppress the animated decoration.
 
 ## Bible Trivia
 
@@ -16,13 +27,13 @@ A cheerful classroom game hub for mixed ages K–6. Choose **Bible Emoji Challen
 - Keyboard shortcuts: **R** reveal, **U** undo, **1 / 2 / 3** choose Easy / Medium / Hard when difficulty choices are available. These are disabled while typing or in dialogs. The shared **F** shortcut toggles fullscreen.
 - Trivia runs without a countdown so the teacher can allow discussion. The Emoji timer and sound settings remain available in Emoji Challenge.
 
-The root `index.html` now opens the game-selection hub. Existing Emoji Challenge saved games, question edits, and settings remain compatible. The old `Bible-Emoji-Challenge.zip` in the repository is an archive of the original single-game release; use GitHub **Code → Download ZIP** for the latest two-game site.
+The root `index.html` now opens the game-selection hub. Existing Emoji Challenge saved games, question edits, and settings remain compatible. The old `Bible-Emoji-Challenge.zip` in the repository is an archive of the original single-game release; use GitHub **Code → Download ZIP** for the latest three-game site.
 
 ## Play immediately
 
 Open **index.html** in Chrome, Edge, Safari, or a mobile browser. Start a new game, name your teams, and choose your settings. The teacher controls the game; children give answers verbally. For a tablet or phone, hosting on GitHub Pages or Netlify is usually easier than opening a downloaded HTML attachment.
 
-The root `index.html` is self-contained: all styles, JavaScript, and both game libraries are embedded. You can upload **just that one file** to a website, or copy it to a laptop and play offline. Keep the file in the same location and browser to retain its local saved data. Emoji appearance varies by operating system.
+The root `index.html` is self-contained: all styles, JavaScript, and all three game libraries are embedded. You can upload **just that one file** to a website, or copy it to a laptop and play offline. Keep the file in the same location and browser to retain its local saved data. Emoji appearance varies by operating system.
 
 ## Upload manually to GitHub
 
@@ -93,11 +104,13 @@ Settings, library edits, game questions, team scores, countdown, and undo histor
 - `src/questions.js`: the organized default question library.
 - `src/engine.js`: pure question selection, scoring, undo, ranking, and JSON validation rules.
 - `src/app.js`: game-selection hub plus Emoji teacher interface, editor, storage, keyboard, timer, and local sound.
-- `src/trivia-questions.js`: 120 editable trivia questions.
+- `src/trivia-questions.js`: 120 editable regular trivia questions.
+- `src/nativity-questions.js`: 40 Christmas questions (15 Easy / 15 Medium / 10 Hard).
 - `src/trivia-engine.js`: trivia selection, scoring, undo, rankings, and save validation.
-- `src/trivia.js`: trivia setup, teacher controls, difficulty choices, and independent saved progress.
+- `src/trivia.js`: shared regular/Christmas trivia setup, teacher controls, difficulty choices, and independent saved progress.
 - `tests/trivia.test.cjs`: trivia rules checks.
 - `tests/trivia.browser.test.cjs`: hub, trivia workflow, and cross-game persistence checks.
+- `tests/nativity.test.cjs` and `tests/nativity.browser.test.cjs`: Christmas content, rules, workflow, and independent-save checks.
 - `build.py`: embeds the source into `index.html`, using only Python's standard library.
 - `tests/engine.test.cjs`: rules tests using Node's built-in test/assert modules.
 - `tests/browser.test.cjs`: optional Playwright workflow test.
@@ -105,7 +118,7 @@ Settings, library edits, game questions, team scores, countdown, and undo histor
 
 After editing source, run `python3 build.py`. No build is needed for the provided HTML. You can preview the modular source by running `python3 -m http.server 8000` and visiting `/src/index.template.html`.
 
-Run rules tests: `node tests/engine.test.cjs` and `node tests/trivia.test.cjs`. For browser checks, install Playwright in your development environment and provide Chromium using `CHROMIUM_PATH=/path/to/chromium node tests/browser.test.cjs`. Run the Trivia workflow with `CHROMIUM_PATH=/path/to/chromium node tests/trivia.browser.test.cjs`. These are development-only tools; game players need none of them.
+Run rules tests: `node tests/engine.test.cjs`, `node tests/trivia.test.cjs`, and `node tests/nativity.test.cjs`. For browser checks, install Playwright in your development environment and provide Chromium using `CHROMIUM_PATH=/path/to/chromium node tests/browser.test.cjs`. Run the Trivia workflow with `CHROMIUM_PATH=/path/to/chromium node tests/trivia.browser.test.cjs`. Run the Christmas workflow with `CHROMIUM_PATH=/path/to/chromium node tests/nativity.browser.test.cjs`. These are development-only tools; game players need none of them.
 
 ## Accessibility and classroom layout
 

@@ -61,3 +61,12 @@ The source build embeds all six JavaScript modules and the stylesheet into the s
 ## Trivia transition and expansion (November 2026)
 
 The library now contains 120 unique questions: 40 per difficulty. Rules checks exercise all 120 without repeats, expanded game-length support, and compatibility with saved 60-question games. The browser workflow asserts that question and answer content is removed after Correct, Incorrect, and Skip; the three difficulty choices remain; a refresh restores that choice screen; and Undo reopens the revealed question for correction. Deliberate review remains available through Review Last Question / Previous.
+
+
+## Birth of Jesus Trivia and Christmas theme
+
+Six additional rules checks cover the 40-question Christmas library (15 Easy, 15 Medium, 10 Hard), required fields and references, unique IDs isolated from the 120-question general library, standard scoring and score locks, all 40 questions without repeats, exhausted difficulty levels, 1–4 teams, JSON restoration, and the wise-men details in Matthew. The shared engine accepts 40-question games while retaining all earlier game lengths.
+
+`node tests/nativity.browser.test.cjs` verifies the third game card, seasonal decorations, 1–4 team setup, allowed game lengths, 100/200/300 scoring, answer clearing after judging, Undo, refresh recovery, independent regular/Christmas saves, cancelled replacement, exhausted levels, all 40 questions without duplicates, rankings, replay, ties, keyboard shortcuts, offline play, reduced-motion styling, and layouts at 1920, 1366, 1024, 768, and 390 pixels wide. Both pre-existing browser suites are rerun against the themed site.
+
+All seven JavaScript modules and the stylesheet are embedded in the portable `index.html`. No external fonts, images, music files, or runtime dependencies were added. The student verse/account feature remains out of scope and has not been implemented.

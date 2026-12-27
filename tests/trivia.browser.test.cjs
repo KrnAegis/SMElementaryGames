@@ -13,7 +13,7 @@ const root=path.resolve(__dirname,'..');
  const t=a=>page.locator(`[data-trivia="${a}"]`).first().click();
  const trivia=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('bibleTrivia.game.v1')));
  await page.goto(`http://127.0.0.1:${server.address().port}/`);
- assert.equal(await page.locator('.game-card').count(),2);
+ assert.equal(await page.locator('.game-card').count(),3);
  for(const [width,height] of [[1920,1080],[1366,768],[768,1024],[390,844]]){await page.setViewportSize({width,height});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
  await page.setViewportSize({width:1440,height:1000});
  // Save a real Emoji game, then verify Trivia never changes its progress.
@@ -29,7 +29,7 @@ const root=path.resolve(__dirname,'..');
  await t('previous');assert.equal((await trivia()).index,2);assert(await page.locator('.trivia-question').isVisible());await t('previous');assert.equal((await trivia()).index,1);await t('latest');assert.equal((await trivia()).index,2);
  await choose('easy');await t('skip');assert.equal((await trivia()).rounds[3].status,'skipped');assert.equal(await page.locator('.trivia-question,.trivia-answer').count(),0);assert.equal(await page.locator('[data-trivia="draw"]').count(),3);
  // A cancelled end/new game preserves all progress.
- await t('end');await t('close');assert.equal((await trivia()).complete,false);await page.locator('#brand').click();assert.equal(await page.locator('.game-card').count(),2);assert.deepEqual((await stored()).teams,emojiBefore.teams);assert.equal((await stored()).index,emojiBefore.index);await click('trivia-new');await page.locator('#trivia-setup-form button[type="submit"]').click();await t('close');assert.equal((await trivia()).rounds.length,4);await t('home');await click('trivia-continue');
+ await t('end');await t('close');assert.equal((await trivia()).complete,false);await page.locator('#brand').click();assert.equal(await page.locator('.game-card').count(),3);assert.deepEqual((await stored()).teams,emojiBefore.teams);assert.equal((await stored()).index,emojiBefore.index);await click('trivia-new');await page.locator('#trivia-setup-form button[type="submit"]').click();await t('close');assert.equal((await trivia()).rounds.length,4);await t('home');await click('trivia-continue');
  // Show a tablet/projector-friendly question and check no horizontal overflow.
  await choose('hard');await page.screenshot({path:path.join(root,'trivia-preview.png'),fullPage:true});for(const [width,height] of [[1920,1080],[1366,768],[1024,768],[768,1024],[390,844]]){await page.setViewportSize({width,height});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Trivia overflows at ${width}`);}
  await t('reveal');for(const [width,height] of [[1366,768],[768,1024],[390,844]]){await page.setViewportSize({width,height});assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`Trivia answer overflows at ${width}`);}
